@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار نظام الاسترجاع الجزئي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .test-step {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            border-radius: 4px;
+        }
+        .expected-result {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 اختبار نظام الاسترجاع الجزئي الجديد</h1>
+        
+        <div class="test-section">
+            <h2 class="test-title">📋 خطوات الاختبار</h2>
+            
+            <div class="test-step">
+                <strong>1. إنشاء فاتورة تجريبية:</strong>
+                <ul>
+                    <li>أضف 3 منتجات مختلفة (A, B, C)</li>
+                    <li>تأكد من وجود كميات كافية في المخزون</li>
+                    <li>أكمل عملية البيع</li>
+                </ul>
+            </div>
+            
+            <div class="test-step">
+                <strong>2. اختبار الاسترجاع الكامل:</strong>
+                <ul>
+                    <li>اذهب إلى قائمة المبيعات</li>
+                    <li>اضغط على "إرجاع" للفاتورة</li>
+                    <li>اختر "استرجاع كامل"</li>
+                    <li>تأكد من أن المبلغ المعروض = المبلغ الأصلي</li>
+                </ul>
+            </div>
+            
+            <div class="test-step">
+                <strong>3. اختبار الاسترجاع الجزئي التقليدي:</strong>
+                <ul>
+                    <li>اختر "استرجاع جزئي"</li>
+                    <li>أدخل مبلغ أقل من المبلغ الأصلي</li>
+                    <li>تأكد من أن المبلغ المعروض = المبلغ المدخل</li>
+                </ul>
+            </div>
+            
+            <div class="test-step">
+                <strong>4. اختبار الاسترجاع الجزئي الجديد (المنتجات المحددة):</strong>
+                <ul>
+                    <li>اختر "استرجاع منتجات محددة"</li>
+                    <li>يجب أن تظهر قائمة بجميع المنتجات</li>
+                    <li>حدد منتج واحد فقط (مثل المنتج B)</li>
+                    <li>تأكد من إمكانية تغيير الكمية</li>
+                    <li>تأكد من أن المبلغ المعروض = سعر المنتج المحدد</li>
+                </ul>
+            </div>
+            
+            <div class="test-step">
+                <strong>5. اختبار الاسترجاع الجزئي المتعدد:</strong>
+                <ul>
+                    <li>حدد منتجين (A و C)</li>
+                    <li>غيّر الكميات لكل منتج</li>
+                    <li>تأكد من أن المبلغ المعروض = مجموع أسعار المنتجات المحددة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">✅ النتائج المتوقعة (بعد التصحيح)</h2>
+            
+            <div class="expected-result">
+                <strong>عند الاسترجاع الجزئي للمنتج B فقط (سعر 30$):</strong>
+                <ul>
+                    <li>✅ يظهر الملخص: $30.00 (وليس $55.00)</li>
+                    <li>✅ يتم خصم $30 فقط من الصندوق</li>
+                    <li>✅ يُضاف مخزون المنتج B فقط (وليس كل المنتجات)</li>
+                    <li>✅ تُسجَّل العملية كـ "استرجاع جزئي" مع تفاصيل المنتج B</li>
+                    <li>✅ لا يتم المساس بمنتجات A و C</li>
+                </ul>
+            </div>
+            
+            <div class="expected-result">
+                <strong>عند الاسترجاع الجزئي للمنتجين A و C:</strong>
+                <ul>
+                    <li>✅ يظهر الملخص: مجموع أسعار A و C فقط</li>
+                    <li>✅ يتم خصم المبلغ الصحيح من الصندوق</li>
+                    <li>✅ يُضاف مخزون A و C فقط (وليس B)</li>
+                    <li>✅ يُسجَّل الاسترجاع مع تفاصيل المنتجات المحددة</li>
+                </ul>
+            </div>
+            
+            <div class="expected-result">
+                <strong>التحقق من صحة البيانات:</strong>
+                <ul>
+                    <li>✅ لا يمكن اختيار كمية أكبر من الكمية المباعة</li>
+                    <li>✅ لا يمكن المتابعة بدون اختيار منتج واحد على الأقل</li>
+                    <li>✅ رسائل خطأ واضحة عند محاولة تجاوز الحدود</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">⚠️ نقاط التحقق</h2>
+            
+            <div class="warning">
+                <strong>تأكد من:</strong>
+                <ul>
+                    <li>عدم إمكانية اختيار كمية أكبر من الكمية الأصلية</li>
+                    <li>عدم إمكانية المتابعة بدون اختيار منتج واحد على الأقل</li>
+                    <li>صحة حساب المبالغ في جميع الحالات</li>
+                    <li>تحديث المخزون بشكل صحيح</li>
+                    <li>تحديث الصندوق بشكل صحيح</li>
+                    <li>تسجيل المعاملة بشكل صحيح</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🔧 التصحيحات المطبقة</h2>
+            
+            <div class="success">
+                <strong>المشاكل التي تم حلها:</strong>
+                <ul>
+                    <li>🔧 <strong>حساب المبلغ الصحيح:</strong> الآن يحسب مجموع أسعار المنتجات المحددة فقط</li>
+                    <li>🔧 <strong>تحديث المخزون:</strong> يتم إضافة الكميات للمنتجات المحددة فقط</li>
+                    <li>🔧 <strong>خصم الصندوق:</strong> يتم خصم المبلغ المحسوب بدقة</li>
+                    <li>🔧 <strong>التحقق من البيانات:</strong> منع اختيار كمية أكبر من الكمية المباعة</li>
+                    <li>🔧 <strong>رسائل الخطأ:</strong> رسائل واضحة عند محاولة تجاوز الحدود</li>
+                    <li>🔧 <strong>تسجيل المعاملات:</strong> تسجيل تفصيلي للمنتجات المسترجعة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🎯 الميزات الجديدة</h2>
+            
+            <div class="success">
+                <strong>الميزات المضافة:</strong>
+                <ul>
+                    <li>✅ خيار "استرجاع منتجات محددة" في قائمة الاسترجاع</li>
+                    <li>✅ قائمة تفاعلية للمنتجات مع checkboxes</li>
+                    <li>✅ إمكانية تحديد كمية الاسترجاع لكل منتج</li>
+                    <li>✅ أزرار "تحديد الكل" و "إلغاء التحديد"</li>
+                    <li>✅ ملخص فوري للمبلغ الإجمالي</li>
+                    <li>✅ تحديث المخزون للمنتجات المحددة فقط</li>
+                    <li>✅ خصم المبلغ الصحيح من الصندوق</li>
+                    <li>✅ تسجيل تفصيلي للمعاملة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">📝 ملاحظات مهمة</h2>
+            
+            <div class="warning">
+                <ul>
+                    <li>النظام يدعم الآن 3 أنواع من الاسترجاع: كامل، جزئي تقليدي، وجزئي للمنتجات المحددة</li>
+                    <li>يمكن الجمع بين الاسترجاع الكامل والجزئي في نفس النظام</li>
+                    <li>جميع العمليات محفوظة في السجل مع تفاصيل دقيقة</li>
+                    <li>النظام يحافظ على دقة الصندوق والمخزون</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

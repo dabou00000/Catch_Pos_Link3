@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصحيح عرض العملة في الاسترجاع الجزئي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .problem {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .before, .after {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .before {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+        }
+        .after {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 تصحيح عرض العملة في الاسترجاع الجزئي</h1>
+        
+        <div class="test-section">
+            <h2 class="test-title">❌ المشكلة</h2>
+            
+            <div class="problem">
+                <strong>المشكلة:</strong> عند اختيار منتج واحد سعره 30$ في الاسترجاع الجزئي، كان النظام يعرض المبلغ بالليرة اللبنانية (2,700,000 ل.ل) بدلاً من الدولار.
+            </div>
+            
+            <div class="before-after">
+                <div class="before">
+                    <h4>❌ قبل التصحيح:</h4>
+                    <ul>
+                        <li>منتج واحد سعره 30$</li>
+                        <li>يظهر الملخص: 2,700,000 ل.ل</li>
+                        <li>يتم خصم المبلغ بالليرة من الصندوق</li>
+                        <li>مربك للمستخدم</li>
+                    </ul>
+                </div>
+                
+                <div class="after">
+                    <h4>✅ بعد التصحيح:</h4>
+                    <ul>
+                        <li>منتج واحد سعره 30$</li>
+                        <li>يظهر الملخص: $30.00</li>
+                        <li>يتم خصم المبلغ بالدولار من الصندوق</li>
+                        <li>واضح ومفهوم للمستخدم</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🔍 سبب المشكلة</h2>
+            
+            <div class="problem">
+                <strong>السبب:</strong> النظام كان يستخدم منطق التحويل التلقائي بناءً على حجم المبلغ:
+                <ul>
+                    <li>إذا كان المبلغ < 50$ → يعرض بالدولار</li>
+                    <li>إذا كان المبلغ ≥ 50$ → يحوله للليرة اللبنانية</li>
+                </ul>
+                هذا المنطق مناسب للفواتير الكبيرة، لكن ليس للاسترجاع الجزئي للمنتجات المحددة.
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🔧 الحل المطبق</h2>
+            
+            <div class="solution">
+                <strong>التصحيح:</strong> تم تعديل دالة <code>updateReturnSummary()</code> لتعرض المبلغ بالدولار دائماً في الاسترجاع الجزئي للمنتجات المحددة:
+                <pre><code>// قبل التصحيح
+if (currentSaleForReturn.amount < 50) {
+    refundDisplayText = `$${totalAmount.toFixed(2)}`;
+} else {
+    refundDisplayText = `${(totalAmount * settings.exchangeRate).toLocaleString()} ل.ل`;
+}
+
+// بعد التصحيح
+refundDisplayText = `$${totalAmount.toFixed(2)}`; // دائماً بالدولار</code></pre>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">✅ النتائج المتوقعة</h2>
+            
+            <div class="solution">
+                <strong>الآن عند الاسترجاع الجزئي:</strong>
+                <ul>
+                    <li>✅ يظهر الملخص بالدولار دائماً ($30.00)</li>
+                    <li>✅ يتم خصم المبلغ الصحيح من الصندوق</li>
+                    <li>✅ يتم إضافة المخزون للمنتجات المحددة فقط</li>
+                    <li>✅ تسجيل المعاملة بالعملة الصحيحة</li>
+                    <li>✅ واجهة واضحة ومفهومة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🧪 خطوات الاختبار</h2>
+            
+            <div class="test-section">
+                <ol>
+                    <li><strong>إنشاء فاتورة تجريبية:</strong> أضف منتجات مختلفة وأكمل البيع</li>
+                    <li><strong>اختبار الاسترجاع الجزئي:</strong> اختر "استرجاع منتجات محددة"</li>
+                    <li><strong>اختيار منتج واحد:</strong> حدد منتج واحد سعره 30$</li>
+                    <li><strong>التحقق من الملخص:</strong> يجب أن يظهر $30.00 (وليس بالليرة)</li>
+                    <li><strong>تأكيد العملية:</strong> تأكد من خصم المبلغ الصحيح</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">📝 ملاحظات مهمة</h2>
+            
+            <div class="solution">
+                <ul>
+                    <li>هذا التصحيح يؤثر فقط على الاسترجاع الجزئي للمنتجات المحددة</li>
+                    <li>الاسترجاع الكامل والجزئي التقليدي يحتفظان بمنطق التحويل الأصلي</li>
+                    <li>النظام يحافظ على دقة الصندوق والمخزون</li>
+                    <li>جميع المعاملات مسجلة بالعملة الصحيحة</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار التوقيت اللبناني</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .warning { background-color: #fff3cd; border-color: #ffeaa7; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .time-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007bff;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇱🇧 اختبار التوقيت اللبناني</h1>
+        
+        <div class="test-section info">
+            <h2>📅 المعلومات الحالية</h2>
+            <p><strong>التاريخ المطلوب:</strong> 17 يناير 2025</p>
+            <p><strong>الوقت المطلوب:</strong> 2:26 صباحاً بتوقيت لبنان</p>
+            <p><strong>المنطقة الزمنية:</strong> +2 (EET - Eastern European Time)</p>
+        </div>
+
+        <div class="test-section">
+            <h2>🕐 اختبار التوقيت الحالي</h2>
+            <button onclick="testCurrentTime()">اختبار التوقيت الحالي</button>
+            <div id="currentTimeResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📅 اختبار التاريخ الحالي</h2>
+            <button onclick="testCurrentDate()">اختبار التاريخ الحالي</button>
+            <div id="currentDateResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 اختبار إصلاح التواريخ</h2>
+            <button onclick="testDateFix()">اختبار إصلاح التواريخ</button>
+            <div id="dateFixResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 اختبار تنسيق التواريخ</h2>
+            <button onclick="testDateFormatting()">اختبار تنسيق التواريخ</button>
+            <div id="dateFormattingResult" class="result"></div>
+        </div>
+
+        <div class="test-section success">
+            <h2>✅ النتائج المتوقعة</h2>
+            <ul>
+                <li><strong>التوقيت الحالي:</strong> 02:26:00 (بتوقيت لبنان)</li>
+                <li><strong>التاريخ الحالي:</strong> 2025-01-17</li>
+                <li><strong>التاريخ والوقت:</strong> 2025-01-17، 02:26:00</li>
+                <li><strong>جميع التواريخ:</strong> تُنشأ بتوقيت لبنان</li>
+                <li><strong>الفواتير الجديدة:</strong> تُسجل بتاريخ 2025-01-17</li>
+            </ul>
+        </div>
+
+        <div class="test-section warning">
+            <h2>⚠️ ملاحظات مهمة</h2>
+            <ul>
+                <li>لبنان يستخدم التوقيت الشرقي الأوروبي (EET) +2</li>
+                <li>في الصيف يستخدم التوقيت الشرقي الأوروبي الصيفي (EEST) +3</li>
+                <li>نحن في يناير 2025، لذا نستخدم +2</li>
+                <li>جميع التواريخ تُحفظ بتوقيت لبنان</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // محاكاة دوال النظام للاختبار
+        function getCurrentLebanonDateTime() {
+            const now = new Date();
+            // لبنان في المنطقة الزمنية +2 (EET)
+            const lebanonOffset = 2 * 60; // 2 ساعات بالدقائق
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const lebanonTime = new Date(utc + (lebanonOffset * 60000));
+            return lebanonTime;
+        }
+
+        function getCurrentDateString() {
+            const lebanonDate = getCurrentLebanonDateTime();
+            return lebanonDate.toISOString().split('T')[0];
+        }
+
+        function getCurrentTimeString() {
+            const lebanonTime = getCurrentLebanonDateTime();
+            return lebanonTime.toTimeString().split(' ')[0];
+        }
+
+        function getCurrentDateTimeString() {
+            const lebanonDateTime = getCurrentLebanonDateTime();
+            return lebanonDateTime.toISOString();
+        }
+
+        function formatDateTime(dateString, paymentMethod = null) {
+            if (!dateString) return '';
+            
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return dateString;
+            
+            // تحويل إلى توقيت لبنان
+            const lebanonOffset = 2 * 60;
+            const utc = date.getTime() + (date.getTimezoneOffset() * 60000);
+            const lebanonTime = new Date(utc + (lebanonOffset * 60000));
+            
+            const showTime = paymentMethod === 'cash' || paymentMethod === 'نقدي';
+            
+            if (showTime) {
+                const dateStr = lebanonTime.toLocaleDateString('en-CA');
+                const timeStr = lebanonTime.toLocaleTimeString('ar-SA', { 
+                    hour12: false, 
+                    hour: '2-digit', 
+                    minute: '2-digit', 
+                    second: '2-digit' 
+                });
+                return `${dateStr}، ${timeStr}`;
+            } else {
+                return lebanonTime.toLocaleDateString('en-CA');
+            }
+        }
+
+        function testCurrentTime() {
+            const result = document.getElementById('currentTimeResult');
+            const currentTime = getCurrentTimeString();
+            const lebanonTime = getCurrentLebanonDateTime();
+            
+            result.innerHTML = `
+                <div class="info">
+                    <div class="time-display">🕐 الوقت الحالي بتوقيت لبنان: ${currentTime}</div>
+                    <div class="time-display">📅 التاريخ والوقت: ${lebanonTime.toLocaleString('ar-SA')}</div>
+                    <div class="time-display">🌍 المنطقة الزمنية: +2 (EET)</div>
+                </div>
+            `;
+        }
+
+        function testCurrentDate() {
+            const result = document.getElementById('currentDateResult');
+            const currentDate = getCurrentDateString();
+            const lebanonDate = getCurrentLebanonDateTime();
+            
+            result.innerHTML = `
+                <div class="success">
+                    ✅ التاريخ الحالي بتوقيت لبنان: ${currentDate}<br>
+                    📅 اليوم: ${lebanonDate.getDate()} من الشهر<br>
+                    📅 الشهر: ${lebanonDate.getMonth() + 1}<br>
+                    📅 السنة: ${lebanonDate.getFullYear()}
+                </div>
+            `;
+        }
+
+        function testDateFix() {
+            const result = document.getElementById('dateFixResult');
+            
+            // محاكاة إصلاح التواريخ القديمة
+            const oldDates = [
+                '2024-10-16',
+                '2024-12-25',
+                '2025-01-15'
+            ];
+            
+            const fixedDates = oldDates.map(date => {
+                const dateObj = new Date(date);
+                if (dateObj.getFullYear() <= 2024) {
+                    dateObj.setFullYear(2025);
+                }
+                return dateObj.toISOString().split('T')[0];
+            });
+            
+            result.innerHTML = `
+                <div class="success">
+                    ✅ تم إصلاح التواريخ:<br>
+                    📅 2024-10-16 → ${fixedDates[0]}<br>
+                    📅 2024-12-25 → ${fixedDates[1]}<br>
+                    📅 2025-01-15 → ${fixedDates[2]}
+                </div>
+            `;
+        }
+
+        function testDateFormatting() {
+            const result = document.getElementById('dateFormattingResult');
+            const testDate = getCurrentDateTimeString();
+            
+            const formattedWithTime = formatDateTime(testDate, 'cash');
+            const formattedWithoutTime = formatDateTime(testDate);
+            
+            result.innerHTML = `
+                <div class="info">
+                    📊 تنسيق التاريخ والوقت:<br>
+                    <div class="time-display">💰 مع الوقت (نقدي): ${formattedWithTime}</div>
+                    <div class="time-display">📅 بدون وقت: ${formattedWithoutTime}</div>
+                </div>
+            `;
+        }
+
+        // تشغيل الاختبارات التلقائية عند تحميل الصفحة
+        window.onload = function() {
+            console.log('🇱🇧 تم تحميل صفحة اختبار التوقيت اللبناني');
+            testCurrentTime();
+            testCurrentDate();
+        };
+    </script>
+</body>
+</html>
+

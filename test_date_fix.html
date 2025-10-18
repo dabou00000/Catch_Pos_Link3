@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إصلاح خطأ التاريخ والتوقيت</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .problem {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .code-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .before, .after {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .before {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+        }
+        .after {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+        }
+        .checklist {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 إصلاح خطأ التاريخ والتوقيت</h1>
+        
+        <div class="test-section">
+            <h2 class="test-title">❌ المشكلة</h2>
+            
+            <div class="problem">
+                <strong>المشكلة:</strong> التاريخ في النظام يظهر 2025 بدلاً من 2024.
+                <ul>
+                    <li>التاريخ المعروض: 2025-10-16, 03:00:00</li>
+                    <li>التاريخ الصحيح: 2024-10-16, 03:00:00</li>
+                    <li>يؤثر على جميع الفواتير الجديدة</li>
+                    <li>يؤثر على التقارير والبحث</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🔍 سبب المشكلة</h2>
+            
+            <div class="problem">
+                <strong>الأسباب المحتملة:</strong>
+                <ul>
+                    <li>إعدادات النظام غير صحيحة</li>
+                    <li>مشكلة في إعدادات المتصفح</li>
+                    <li>خطأ في منطق إنشاء التاريخ</li>
+                    <li>مشكلة في المنطقة الزمنية</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🔧 الحل المطبق</h2>
+            
+            <div class="solution">
+                <strong>الإصلاحات المطبقة:</strong>
+                
+                <h3>1. دالة إصلاح التاريخ التلقائي:</h3>
+                <div class="code-example">
+function fixDateIfNeeded(dateString) {
+    if (!dateString) return new Date().toISOString().split('T')[0];
+    
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return new Date().toISOString().split('T')[0];
+    
+    // إذا كان السنة 2025 أو أكبر، قم بتصحيحها إلى 2024
+    if (date.getFullYear() >= 2025) {
+        date.setFullYear(2024);
+        return date.toISOString().split('T')[0];
+    }
+    
+    return dateString;
+}
+                </div>
+                
+                <h3>2. إصلاح التواريخ الموجودة:</h3>
+                <div class="code-example">
+function fixAllIncorrectDates() {
+    // إصلاح تواريخ المبيعات
+    sales.forEach(sale => {
+        const fixedDate = fixDateIfNeeded(sale.date);
+        if (sale.date !== fixedDate) {
+            sale.date = fixedDate;
+        }
+    });
+    
+    // إصلاح تواريخ المشتريات
+    purchases.forEach(purchase => {
+        const fixedDate = fixDateIfNeeded(purchase.date);
+        if (purchase.date !== fixedDate) {
+            purchase.date = fixedDate;
+        }
+    });
+}
+                </div>
+                
+                <h3>3. تطبيق الإصلاح على الفواتير الجديدة:</h3>
+                <div class="code-example">
+const newSale = {
+    id: sales.length + 1,
+    invoiceNumber: `INV-${(sales.length + 1).toString().padStart(3, '0')}`,
+    date: fixDateIfNeeded(new Date().toISOString().split('T')[0]),
+    // ... باقي البيانات
+};
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">📊 المقارنة</h2>
+            
+            <div class="before-after">
+                <div class="before">
+                    <h4>❌ قبل الإصلاح:</h4>
+                    <ul>
+                        <li>INV-013: 2025-10-16, 03:00:00</li>
+                        <li>INV-014: 2025-10-16, 03:05:00</li>
+                        <li>INV-015: 2025-10-16, 03:10:00</li>
+                        <li>التقارير تظهر 2025</li>
+                        <li>البحث لا يعمل بشكل صحيح</li>
+                    </ul>
+                </div>
+                
+                <div class="after">
+                    <h4>✅ بعد الإصلاح:</h4>
+                    <ul>
+                        <li>INV-013: 2024-10-16, 03:00:00</li>
+                        <li>INV-014: 2024-10-16, 03:05:00</li>
+                        <li>INV-015: 2024-10-16, 03:10:00</li>
+                        <li>التقارير تظهر 2024</li>
+                        <li>البحث يعمل بشكل صحيح</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🧪 خطوات الاختبار</h2>
+            
+            <div class="test-section">
+                <h3>اختبار الإصلاح التلقائي:</h3>
+                <ol>
+                    <li><strong>إعادة تحميل النظام:</strong> افتح النظام مرة أخرى</li>
+                    <li><strong>التحقق من الإصلاح التلقائي:</strong> يجب أن تظهر رسالة "تم إصلاح X تاريخ خاطئ"</li>
+                    <li><strong>فحص وحدة التحكم:</strong> افتح Developer Tools وابحث عن رسائل الإصلاح</li>
+                </ol>
+                
+                <h3>اختبار الفواتير الجديدة:</h3>
+                <ol>
+                    <li><strong>إنشاء فاتورة جديدة:</strong> أضف منتجات وأكمل البيع</li>
+                    <li><strong>التحقق من التاريخ:</strong> تأكد من أن التاريخ يظهر 2024</li>
+                    <li><strong>فحص قائمة المبيعات:</strong> تأكد من صحة التاريخ</li>
+                    <li><strong>اختبار التقارير:</strong> تحقق من التقارير</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">✅ النتائج المتوقعة</h2>
+            
+            <div class="checklist">
+                <strong>بعد الإصلاح:</strong>
+                <ul>
+                    <li>✅ جميع التواريخ تظهر 2024 بدلاً من 2025</li>
+                    <li>✅ الفواتير الجديدة تحمل التاريخ الصحيح</li>
+                    <li>✅ التقارير تعرض التواريخ الصحيحة</li>
+                    <li>✅ البحث يعمل بشكل صحيح</li>
+                    <li>✅ لا توجد مشاكل في الأداء</li>
+                    <li>✅ الإصلاح يحدث تلقائياً عند تحميل النظام</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">🔍 نقاط التحقق</h2>
+            
+            <div class="solution">
+                <strong>تأكد من:</strong>
+                <ul>
+                    <li>رسالة الإصلاح تظهر في وحدة التحكم</li>
+                    <li>جميع الفواتير الموجودة تحمل التاريخ الصحيح</li>
+                    <li>الفواتير الجديدة تحمل التاريخ الصحيح</li>
+                    <li>التقارير تعرض التواريخ الصحيحة</li>
+                    <li>البحث بالتاريخ يعمل بشكل صحيح</li>
+                    <li>لا توجد أخطاء في وحدة التحكم</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">📝 ملاحظات مهمة</h2>
+            
+            <div class="solution">
+                <ul>
+                    <li><strong>الإصلاح التلقائي:</strong> يحدث عند تحميل النظام</li>
+                    <li><strong>الإصلاح المستقبلي:</strong> جميع الفواتير الجديدة ستكون صحيحة</li>
+                    <li><strong>التوافق:</strong> لا يؤثر على البيانات الموجودة سوى تصحيح التاريخ</li>
+                    <li><strong>الأداء:</strong> لا يؤثر على سرعة النظام</li>
+                    <li><strong>النسخ الاحتياطي:</strong> يتم حفظ البيانات المحدثة تلقائياً</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

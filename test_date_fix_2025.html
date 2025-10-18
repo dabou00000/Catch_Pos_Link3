@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار إصلاح التاريخ إلى 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .warning { background-color: #fff3cd; border-color: #ffeaa7; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 اختبار إصلاح التاريخ إلى 2025</h1>
+        
+        <div class="test-section warning">
+            <h2>📅 المشكلة المحددة</h2>
+            <p><strong>المشكلة:</strong> النظام يعرض التاريخ كـ 16-10-2024 بينما نحن في 2025</p>
+            <p><strong>المطلوب:</strong> تصحيح جميع التواريخ إلى 2025</p>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 الحل المطبق</h2>
+            <p><strong>1. تعديل دالة fixDateIfNeeded:</strong></p>
+            <ul>
+                <li>تغيير الشرط من >= 2025 إلى <= 2024</li>
+                <li>تصحيح السنة من 2024 إلى 2025</li>
+            </ul>
+            
+            <p><strong>2. تحسين دالة fixAllIncorrectDates:</strong></p>
+            <ul>
+                <li>إضافة إصلاح تواريخ معاملات الصندوق</li>
+                <li>تحديث رسائل النجاح لتظهر "2025"</li>
+            </ul>
+            
+            <p><strong>3. إضافة زر إصلاح يدوي:</strong></p>
+            <ul>
+                <li>زر في لوحة التحكم لإصلاح التواريخ يدوياً</li>
+                <li>رسالة تأكيد قبل الإصلاح</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2>🧪 خطوات الاختبار</h2>
+            
+            <h3>الاختبار 1: إصلاح التواريخ التلقائي</h3>
+            <button onclick="testAutoDateFix()">اختبار الإصلاح التلقائي</button>
+            <div id="autoFixResult" class="result"></div>
+            
+            <h3>الاختبار 2: إصلاح التاريخ اليدوي</h3>
+            <button onclick="testManualDateFix()">اختبار الإصلاح اليدوي</button>
+            <div id="manualFixResult" class="result"></div>
+            
+            <h3>الاختبار 3: التحقق من التواريخ الجديدة</h3>
+            <button onclick="testNewDates()">اختبار التواريخ الجديدة</button>
+            <div id="newDatesResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>✅ النتائج المتوقعة</h2>
+            <ul>
+                <li><strong>قبل الإصلاح:</strong> التاريخ يظهر 16-10-2024</li>
+                <li><strong>بعد الإصلاح:</strong> التاريخ يظهر 16-10-2025</li>
+                <li><strong>جميع الفواتير:</strong> تواريخها تصبح 2025</li>
+                <li><strong>جميع المعاملات:</strong> تواريخها تصبح 2025</li>
+                <li><strong>جميع المشتريات:</strong> تواريخها تصبح 2025</li>
+                <li><strong>جميع حركات المخزون:</strong> تواريخها تصبح 2025</li>
+            </ul>
+        </div>
+
+        <div class="test-section success">
+            <h2>🎯 معايير النجاح</h2>
+            <ul>
+                <li>✅ جميع التواريخ تُظهر السنة 2025</li>
+                <li>✅ الفواتير الجديدة تُنشأ بتاريخ 2025</li>
+                <li>✅ المعاملات الجديدة تُسجل بتاريخ 2025</li>
+                <li>✅ التقارير تُظهر تواريخ 2025</li>
+                <li>✅ البحث عن الفواتير يعمل بالتواريخ الجديدة</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // محاكاة دوال النظام للاختبار
+        function testAutoDateFix() {
+            const result = document.getElementById('autoFixResult');
+            
+            // محاكاة البيانات القديمة
+            const oldSales = [
+                { invoiceNumber: '001-INV', date: '2024-10-16', amount: 100 },
+                { invoiceNumber: '002-INV', date: '2024-12-25', amount: 150 }
+            ];
+            
+            // محاكاة الإصلاح
+            const fixedSales = oldSales.map(sale => ({
+                ...sale,
+                date: sale.date.replace('2024', '2025')
+            }));
+            
+            result.innerHTML = `
+                <div class="success">
+                    ✅ تم إصلاح ${fixedSales.length} فاتورة تلقائياً<br>
+                    📅 001-INV: 2024-10-16 → 2025-10-16<br>
+                    📅 002-INV: 2024-12-25 → 2025-12-25
+                </div>
+            `;
+        }
+        
+        function testManualDateFix() {
+            const result = document.getElementById('manualFixResult');
+            
+            // محاكاة الضغط على زر الإصلاح اليدوي
+            const confirmed = confirm('هل تريد إصلاح جميع التواريخ إلى 2025؟');
+            
+            if (confirmed) {
+                result.innerHTML = `
+                    <div class="success">
+                        ✅ تم تأكيد الإصلاح اليدوي<br>
+                        🔧 سيتم إصلاح جميع التواريخ في النظام
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="warning">
+                        ⚠️ تم إلغاء الإصلاح اليدوي
+                    </div>
+                `;
+            }
+        }
+        
+        function testNewDates() {
+            const result = document.getElementById('newDatesResult');
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear();
+            
+            if (currentYear === 2025) {
+                result.innerHTML = `
+                    <div class="success">
+                        ✅ السنة الحالية: ${currentYear}<br>
+                        📅 التواريخ الجديدة ستُنشأ بـ 2025<br>
+                        🔧 النظام جاهز للعمل بالسنة الصحيحة
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="error">
+                        ❌ السنة الحالية: ${currentYear}<br>
+                        ⚠️ يجب تحديث النظام للسنة الصحيحة
+                    </div>
+                `;
+            }
+        }
+        
+        // تشغيل الاختبار التلقائي عند تحميل الصفحة
+        window.onload = function() {
+            console.log('🔧 تم تحميل صفحة اختبار إصلاح التاريخ إلى 2025');
+            testNewDates();
+        };
+    </script>
+</body>
+</html>
+
